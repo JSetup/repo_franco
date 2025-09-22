@@ -1,0 +1,30 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { DropdownItemComponent } from '../ui/dropdown-item/dropdown-item.component';
+import { DropdownComponent } from '../ui/dropdown/dropdown.component';
+import { RouterModule } from '@angular/router';
+import { SafeHtmlPipe } from '../../../pipe/safe-html.pipe';
+
+@Component({
+  selector: 'app-user-dropdown',
+  imports: [
+    CommonModule,
+    RouterModule,
+    DropdownComponent,
+    DropdownItemComponent,
+    SafeHtmlPipe
+  ],
+  templateUrl: './user-dropdown.component.html',
+  styleUrl: './user-dropdown.component.scss'
+})
+export class UserDropdownComponent {
+  isOpen = false;
+
+  toggleDropdown() {
+    this.isOpen = !this.isOpen;
+  }
+
+  closeDropdown() {
+    this.isOpen = false;
+  }
+}

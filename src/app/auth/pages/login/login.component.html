@@ -1,0 +1,47 @@
+<div class="flex flex-col min-h-screen justify-between">
+  <div class="flex flex-col items-center justify-center flex-1 px-6 py-12 lg:px-8">
+    <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+      <img src="images/logo/logo-diris.png" alt="Your Company" class="mx-auto h-30 w-auto" />
+      <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight">Bienvenido</h2>
+    </div>
+
+    <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+      <form [formGroup]="form"  class="space-y-6">
+        <div>
+          <label for="email" class="block text-sm/6 font-medium">Email</label>
+          <div class="mt-2">
+            <input pInputText formControlName="email" placeholder="Usuario" class="block w-full" />
+            <!-- <input id="email" type="email" name="email" required autocomplete="email" class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" /> -->
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between">
+            <label for="password" class="block text-sm/6 font-medium">Contraseña</label>
+            <div class="text-sm">
+              <a routerLink="../reset-password" class="font-semibold text-emerald-400 hover:text-emerald-300">Olvidé mi contraseña</a>
+            </div>
+          </div>
+          <div class="mt-2">
+            <!-- <input pInputText formControlName="password" type="password" placeholder="Contraseña" class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" /> -->
+            <input pInputText formControlName="password" type="password" placeholder="Contraseña" class="block w-full" />
+            <!-- <input id="password" type="password" name="password" required autocomplete="current-password" class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" /> -->
+          </div>
+        </div>
+
+        <div>
+          <!-- <p-button label="Ingresar" class="p-button py-2"></p-button> -->
+          <button type="submit" class="p-button" (click)="LogIn()">Ingresar</button>
+        </div>
+      </form>
+
+      <p class="mt-10 text-center text-sm/6 text-gray-400">
+        ¿No eres miembro?
+        <a href="#" class="font-semibold text-emerald-400 hover:text-emerald-300">Registrate aquí</a>
+      </p>
+    </div>
+  </div>
+  <footer class="w-full flex justify-center py-4">
+    <app-theme-toogle-button />
+  </footer>
+</div>

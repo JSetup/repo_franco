@@ -1,0 +1,259 @@
+<form [formGroup]="registroForm" class="space-y-10">    
+    <!-- Servidor Evaluado -->
+    <section class="rounded-lg p-6 shadow">
+
+        <div class="pb-4 flex justify-between">
+            <h1 class="text-2xl font-bold">Registro de Evaluación Laboral</h1>
+            <p-menu #menu [model]="items" [popup]="true">
+                <ng-template pTemplate="item" let-item>
+                    <a pMenuitem class="flex items-center p-menu-item-link" (click)="item.command && item.command($event)">
+                        <fa-icon *ngIf="item.data?.fa" [icon]="item.data.fa" class=""></fa-icon>
+                        <span class="ml-2">{{ item.label }}</span>
+                    </a>
+                </ng-template>
+            </p-menu>
+            <p-button class="text-gray-800" [outlined]="true" severity="secondary" (click)="menu.toggle($event)">
+                Opciones <fa-icon [icon]="faCaretDown"></fa-icon>
+            </p-button>
+        </div>
+
+        <h2 class="text-lg font-bold mb-6">Servidor Evaluado</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block font-semibold mb-1">DNI</label>
+                <input pInputText formControlName="dniEvaluado" maxlength="8" placeholder="8 dígitos" class="w-full" />
+                <div *ngIf="registroForm.get('dniEvaluado')?.invalid && registroForm.get('dniEvaluado')?.touched" class="text-red-500 text-xs mt-1">
+                    DNI debe tener 8 dígitos numéricos.
+                </div>
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">Apellidos y Nombres</label>
+                <input pInputText formControlName="apellidosNombresEvaluado" placeholder="" class="w-full" />
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">Puesto</label>
+                <input pInputText formControlName="puestoEvaluado" placeholder="" class="w-full" />
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">Segmento</label>
+                <!-- <p-dropdown 
+                    [options]="segmentos" 
+                    formControlName="segmentoEvaluado" 
+                    optionLabel="nombre" 
+                    optionValue="id" 
+                    placeholder="Seleccione segmento"
+                    class="w-full">
+                </p-dropdown> -->
+                <p-select [options]="segm" formControlName="segmentoEvaluado"  optionLabel="nombre" placeholder="Seleccciona un segmento" class="w-full md:w-56" />
+            </div>
+            <div class="md:col-span-2">
+                <label class="block font-semibold mb-1">Nombre de la Unidad de Organización</label>
+                <input pInputText formControlName="nombreUnidadOrganizacionEvaluado" placeholder="" class="w-full" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Servidor Evaluador -->
+    <section class="rounded-lg p-6 shadow">
+        <h2 class="text-lg font-bold mb-6">Servidor Evaluador</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block font-semibold mb-1">DNI</label>
+                <input pInputText formControlName="dniEvaluador" maxlength="8" placeholder="8 dígitos" class="w-full" />
+                <div *ngIf="registroForm.get('dniEvaluador')?.invalid && registroForm.get('dniEvaluador')?.touched" class="text-red-500 text-xs mt-1">
+                    DNI debe tener 8 dígitos numéricos.
+                </div>
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">Apellidos y Nombres</label>
+                <input pInputText formControlName="apellidosNombresEvaluador" placeholder="" class="w-full" />
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">Puesto</label>
+                <input pInputText formControlName="puestoEvaluador" placeholder="" class="w-full" />
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">Segmento</label>
+                <!-- <p-dropdown 
+                    [options]="segmentos" 
+                    formControlName="segmentoEvaluador" 
+                    optionLabel="nombre" 
+                    optionValue="id" 
+                    placeholder="Seleccione segmento"
+                    class="w-full">
+                </p-dropdown> -->
+                <p-select [options]="segm" formControlName="segmentoEvaluador"  optionLabel="nombre" placeholder="Seleccciona un segmento" />
+            </div>
+            <div class="md:col-span-2">
+                <label class="block font-semibold mb-1">Nombre de la Unidad de Organización</label>
+                <input pInputText formControlName="nombreUnidadOrganizacionEvaluador" placeholder="" class="w-full" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkbox de autorización -->
+    <div class="px-6 mt-8 flex">
+        <p-checkbox 
+            formControlName="autorizacionNotificacion"
+            inputId="autorizacionNotificacion"
+            binary="true"
+            class="align-top"
+        ></p-checkbox>
+        <label for="autorizacionNotificacion" class="ml-2 align-top select-none"
+        [innerHTML]="'Autorizo que se me notifique la calificación que obtenga a través del correo electrónico institucional. De no contar con correo institucional, autorizo que se me notifique al siguiente correo: ufpo2023@gmail.com. Esta autorización la realizo de conformidad con lo establecido en el numeral 4 del artículo 20 del TUO de la Ley N° 27444, D.S. 004-2019-JUS.' | safeHtml"
+        >
+        </label>
+    </div>
+
+    <section class="rounded-lg p-6 shadow mt-10">
+        <h2 class="text-lg font-bold mb-6">Planificación</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block font-semibold mb-1">¿El servidor asistió a la reunión de fijación de metas?</label>
+                <p-select [options]="segm" class="w-full" formControlName="servidorAsistioReu" optionLabel="nombre" placeholder="Seleccciona un segmento" />
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">¿El servidor asistió a la reunión de fijación de metas?</label>
+                <p-datepicker class="block w-full" formControlName="fechaFijacionMetas" dateFormat="dd/mm/yy" [readonlyInput]="false" />
+                <small class="text-gray-500">Ejemplo: dd/mm/yyyy</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="rounded-lg p-6 shadow mt-10">
+        <h2 class="text-lg font-bold mb-6">Seguimiento</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block font-semibold mb-1">¿Al cierre de esta etapa, el servidor presentó evidencias que permitan su evaluación (al menos de una meta)?</label>
+                <p-select [options]="opcionesEvidencia" class="w-full" formControlName="evidenciaPerEvaluacion" optionLabel="label" placeholder="Selecccione" />
+            </div>
+        </div>
+    </section>
+
+
+    <section class="rounded-lg p-6 shadow mt-10">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold">Listado Registro de Metas</h2>
+            <p-button size="small" [rounded]="true" (click)="agregarMeta()">
+                <fa-icon [icon]="faPlus"></fa-icon> Nueva meta <!-- Usar el icono dentro del p-button -->
+            </p-button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full border">
+            <thead class="border-b-3">
+                <tr class="text-gray-700">
+                <th class="border px-2 py-2 text-center w-10">N°</th>
+                <th class="border px-2 py-2">Prioridad Anual</th>
+                <th class="border px-2 py-2">Indicador</th>
+                <th class="border px-2 py-2">Val. <br>esperado</th>
+                <th class="border px-2 py-2">Peso</th>
+                <th class="border px-2 py-2">Comentario</th>
+                <th class="border px-2 py-2">Valor Alcanzado</th>
+                <th class="border px-2 py-2">Puntaje</th>
+                <th class="border px-2 py-2 w-20">Ver</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let meta of metas; let i = index" class="hover:bg-gray-200 dark:hover:bg-gray-700">
+                <td class="border px-2 py-1 text-center">{{ i + 1 }}</td>
+                <td class="border px-2 py-1">{{ meta.prioridadAnual }}</td>
+                <td class="border px-2 py-1">{{ meta.indicadorProduc }}</td>
+                <td class="border px-2 py-1">{{ meta.valorEsperado }}</td>
+                <td class="border px-2 py-1">{{ meta.peso }}</td>
+                <td class="border px-2 py-1">{{ meta.comentario }}</td>
+                <td class="border px-2 py-1 text-center">{{ meta.valorAlcanzado }}</td>
+                <td class="border px-2 py-1 text-center">{{ meta.puntaje }}</td>
+                <td class="border px-2 py-1 text-center">
+                    <p-button [text]="true" [rounded]="true" (click)="verMeta(meta)">
+                        <fa-icon [icon]="faEye"></fa-icon> <!-- Usar el icono dentro del p-button -->
+                    </p-button>
+                    <!-- <button pButton icon="fa-solid fa-coffee" iconPos="left" type="button" label="Ver" class="p-button-sm p-button-outlined" (click)="verMeta(meta)"></button> -->
+                </td>
+                </tr>
+                <tr *ngIf="metas.length === 0">
+                <td class="border px-2 py-2 text-center text-gray-400" colspan="8">No hay metas registradas.</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="font-bold bg-gray-100 dark:bg-gray-800">
+                    <td class="border px-2 py-2 text-right" colspan="4">Total Peso:</td>
+                    <td class="border px-2 py-2 text-center">{{ totalPeso }}%</td>
+                    <td class="border" colspan="2"></td>
+                    <!-- Celda para Total Puntaje (condicional) -->
+                    <td class="border px-2 py-2 text-center">
+                        <ng-container *ngIf="registroForm.get('evidenciaPerEvaluacion')?.value === 'No'; else calcularPuntaje">
+                            No corresponde
+                        </ng-container>
+                        <ng-template #calcularPuntaje>
+                            <span *ngIf="metas.length > 0; else mostrarGuionPuntaje">
+                                {{ totalPuntaje.toFixed(2) }}
+                            </span>
+                            <ng-template #mostrarGuionPuntaje>-</ng-template>
+                        </ng-template>
+                    </td>
+                    <td class="border" colspan="1"></td> <!-- Celdas vacías para mantener la estructura -->
+                </tr>
+            </tfoot>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- Agrega esto después de la sección del checkbox, antes del botón Guardar -->
+    <section class="rounded-lg p-6 shadow mt-10">
+        <h2 class="text-lg font-bold mb-6 flex items-center">
+            <i class="pi pi-bullhorn text-xl text-red-500"></i>
+            Resultados Finales
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block font-semibold mb-1">Permanencia en el puesto antes de empezar la etapa de Evaluación</label>
+                <p-select [options]="segm" formControlName="permanenciaPuesto"  optionLabel="nombre" placeholder="Seleccciona un segmento" />
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">La junta de directivos otorgó rendimiento distinguido al servidor</label>
+                <p-select class="w-full" [options]="segm" formControlName="juntaDirectiva"  optionLabel="nombre" placeholder="Seleccciona un segmento" />
+            </div>
+            <!-- Puntuación Final -->
+            <div>
+                <label class="block font-semibold mb-1">Puntuación Final</label>
+                <input pInputText formControlName="puntuacionFinal" type="number" step="0.01" class="w-full" placeholder="Ej: 50.00" />
+                <small class="text-gray-500">Ingrese la puntuación obtenida</small>
+            </div>
+            <!-- Calificación -->
+            <div>
+                <label class="block font-semibold mb-1">Calificación</label>
+                <input pInputText formControlName="calificacion" class="w-full text-blue-700 font-semibold" placeholder="Ej: Rendimiento sujeto a observación" />
+                <small class="text-gray-500">Ejemplo: Rendimiento sujeto a observación</small>
+            </div>
+            <!-- Acciones de Capacitación -->
+            <div>
+                <label class="block font-semibold mb-1">Acciones de Capacitación</label>
+                <input pInputText formControlName="accionesCapacitacion" class="w-full" placeholder="Describa acciones de capacitación" />
+                <small class="text-gray-500">Opcional</small>
+            </div>
+            <!-- Otras Acciones de Mejora -->
+            <div>
+                <label class="block font-semibold mb-1">Otras Acciones para la Mejora del Desempeño</label>
+                <input pInputText formControlName="otrasAccionesMejoraDesempServidorEva" class="w-full" placeholder="Describa otras acciones" />
+                <small class="text-gray-500">Opcional</small>
+            </div>           
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Fecha de Reunión de Retroalimentación Final -->
+            <div class="md:col-span-4 mt-4">
+            <label class="block font-semibold mb-1">Fecha de Reunión de Retroalimentación Final</label>
+            <!-- <p-calendar formControlName="fechaReunionRetroFinal" dateFormat="dd/mm/yy" showIcon="true" class="w-full md:w-1/3" placeholder="dd/mm/aaaa"></p-calendar> -->
+            <p-datepicker class="block w-full" formControlName="fechaReunionRetroFinal" dateFormat="dd/mm/yy" [readonlyInput]="false" />
+            <small class="text-gray-500">Ejemplo: dd/mm/yyyy</small>
+            </div>
+        </div>
+    </section>
+
+    <div class="flex justify-end">
+        <button pButton type="submit" label="Guardar" class="p-button-success"></button>
+    </div>
+</form>
+
+<p-toast />
