@@ -1,0 +1,12 @@
+:host{
+     
+    --p-inputtext-focus-ring-width: 2px;
+    --p-inputtext-focus-ring-style: solid;
+    --p-inputtext-focus-ring-color: var(--color-brand-100);
+    --p-inputtext-focus-ring-offset: 1px;
+    --p-inputtext-focus-ring-shadow: 0 0 0 var(--p-inputtext-focus-ring-width) var(--p-inputtext-focus-ring-color);
+
+}
+.my-app-dark :host{
+    --p-inputtext-focus-ring-color: var(--color-brand-800);
+}

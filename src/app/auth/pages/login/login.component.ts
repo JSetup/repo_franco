@@ -6,9 +6,13 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { ThemeToogleButtonComponent } from '../../../admin/shared/components/theme-toogle-button/theme-toogle-button.component';
 import { RouterLink, RouterModule } from "@angular/router";
+import { AuthService } from '../../services/auth.service';
+import { LoginRequest } from '../../models/user';
+import { catchError, tap, throwError } from 'rxjs';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
   imports: [
     ReactiveFormsModule,
     CommonModule,
@@ -16,19 +20,25 @@ import { RouterLink, RouterModule } from "@angular/router";
     ButtonModule,
     ThemeToogleButtonComponent,
     RouterLink,
-    RouterModule
+    RouterModule,
+    ButtonModule
 ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
 export class LoginComponent implements OnInit {
 
-  form: FormGroup;  
+  form: FormGroup;
+  isLoading = false;
+  errorMessage: string | null = null;
 
-  constructor(private fb: FormBuilder, private router: Router) {
+  constructor(private fb: FormBuilder, private router: Router,
+        private authService: AuthService // <-- Inyecta el servicio
+
+  ) {
     this.form = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required]
+      usuario: ['', [Validators.required]],
+      clave: ['', Validators.required]
     });
   }
 
@@ -39,10 +49,38 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit(): void {
-      
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate(['/admin']);
+    }      
   }
 
-  LogIn(){
-    this.router.navigate(['/admin']);
+  logIn(){
+    // Valida que el formulario sea correcto antes de continuar
+    if (this.form.invalid) {
+      this.form.markAllAsTouched(); // Muestra errores si los campos están vacíos
+      return;
+    }
+
+    this.isLoading = true;
+    this.errorMessage = null;
+
+    const credentials: LoginRequest = this.form.value;
+
+    this.authService.login(credentials).pipe(
+      tap(() => {
+        // Navega a la página de admin en caso de éxito
+        this.router.navigate(['/admin']);
+      }),
+      catchError(error => {
+        // --- Manejo de Errores (OWASP: No dar pistas al atacante) ---
+        // Muestra un mensaje genérico para evitar enumeración de usuarios.
+        this.errorMessage = 'Usuario o contraseña incorrectos.';
+        console.log('Error de autenticación:', error); 
+        return throwError(() => error);
+      })
+    ).subscribe({
+      // El complete se asegura de que el loading se detenga incluso si tap no se ejecuta
+      complete: () => this.isLoading = false
+    });
   }
 }

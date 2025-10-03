@@ -10,18 +10,18 @@ export const ADMIN_ROUTES: Routes = [
             {
                 path: '', component: HomeComponent, pathMatch: 'full'
             },
-            {
-                path: 'evaluacion-laboral',
-                loadChildren: () =>
-                import('./pages/evaluacion-laboral/evaluacion-laboral.routes')
-                    .then(m => m.EVALUACION_LABORAL_ROUTES)
-            },
-            {
-                path: 'configuracion',
-                loadChildren: () =>
-                    import('./pages/configuracion/configuracion.routes')
-                        .then(m => m.CONFIGURACION_ROUTES)
-            }
+            // {
+            //     path: 'evaluacion-laboral',
+            //     loadChildren: () =>
+            //     import('./pages/evaluacion-laboral/evaluacion-laboral.routes')
+            //         .then(m => m.EVALUACION_LABORAL_ROUTES)
+            // },
+            // {
+            //     path: 'configuracion',
+            //     loadChildren: () =>
+            //         import('./pages/configuracion/configuracion.routes')
+            //             .then(m => m.CONFIGURACION_ROUTES)
+            // }
         ]
         // redirectTo: 'home',
         // pathMatch: 'full'

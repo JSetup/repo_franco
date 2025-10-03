@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, HostListener, Input, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
@@ -12,10 +12,11 @@ import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { FormMetaComponent } from '../common/form-meta/form-meta.component';
 import { Toast } from 'primeng/toast';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faEye, faPlus, faCaretDown, faCheckDouble, faSignature } from '@fortawesome/free-solid-svg-icons';
+import { faEye, faPlus, faCaretDown, faCheckDouble, faSignature, faEllipsisVertical, faBars } from '@fortawesome/free-solid-svg-icons';
 import { Menu } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
-
+import { ButtonGroupModule } from 'primeng/buttongroup';
+import { PanelModule } from 'primeng/panel';
 
 interface Segmento {
     id: number;
@@ -32,22 +33,26 @@ interface Segmento {
     CheckboxModule,
     SafeHtmlPipe,
     ButtonModule,
+    ButtonGroupModule,
     DatePickerModule,
     Toast,
     FontAwesomeModule,
-    Menu
+    Menu,
+    PanelModule
   ],
   providers: [DialogService, MessageService],
   templateUrl: './registro.component.html',
   styleUrl: './registro.component.scss'
 })
-export class RegistroComponent {
+export class RegistroComponent implements OnDestroy {
 
   faPlus = faPlus;
   faEye = faEye;
-  faCaretDown = faCaretDown
+  faCaretDown = faCaretDown;
+  faEllipsisVertical = faEllipsisVertical;
+  faBars = faBars;
   
-  ref?: DynamicDialogRef;
+  ref: DynamicDialogRef | undefined;
 
   registroForm!: FormGroup;
   segm: Segmento[] = [
@@ -226,4 +231,33 @@ export class RegistroComponent {
     return this.metas.reduce((sum, meta) => sum + (meta.puntaje || 0), 0);
   }
 
+  guardar() { 
+    this.messageService.add({severity:'success', summary:'Guardado', detail:'Evaluación guardada correctamente'});
+  }
+
+  
+  @HostListener('window:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    if (event.ctrlKey && event.key.toUpperCase() === 'G') {
+      event.preventDefault(); // evita que el navegador abra la búsqueda
+
+      if(this.ref){
+        let asd = this.dialogService.getInstance(this.ref);
+        console.log('asd', asd);
+      }
+
+      if(!this.ref){
+        this.guardar();
+      }
+
+    }
+  }
+
+  ngOnDestroy(): void {
+    // throw new Error('Method not implemented.');
+    console.log('ngOnDestroy');
+    if (this.ref) {
+        this.ref.close();
+    }
+  }
 }

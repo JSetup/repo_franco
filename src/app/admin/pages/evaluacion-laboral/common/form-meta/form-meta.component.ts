@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Output } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
@@ -191,37 +191,37 @@ export class FormMetaComponent {
     }
   }
 
-  choose(event: any, callback: any) {
-    debugger
+  // choose(event: any, callback: any) {
+  //   debugger
 
-    callback();
-  }
+  //   callback();
+  // }
 
-  onRemoveTemplatingFile(event: any, file: any, removeFileCallback: any, index: any) {
-    debugger
+  // onRemoveTemplatingFile(event: any, file: any, removeFileCallback: any, index: any) {
+  //   debugger
 
-      removeFileCallback(event, index);
-      // this.totalSize -= parseInt(this.formatSize(file.size));
-      this.totalSizePercent = this.totalSize / 10;
-  }
+  //     removeFileCallback(event, index);
+  //     // this.totalSize -= parseInt(this.formatSize(file.size));
+  //     this.totalSizePercent = this.totalSize / 10;
+  // }
 
-  onClearTemplatingUpload(clear: any) {
-    debugger
+  // onClearTemplatingUpload(clear: any) {
+  //   debugger
 
-      clear();
-      this.totalSize = 0;
-      this.totalSizePercent = 0;
-  }
+  //     clear();
+  //     this.totalSize = 0;
+  //     this.totalSizePercent = 0;
+  // }
 
-  onTemplatedUpload() {
-      this.messageService.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
-  }
+  // onTemplatedUpload() {
+  //     this.messageService.add({ severity: 'info', summary: 'Success', detail: 'File Uploaded', life: 3000 });
+  // }
 
   //Esto es para subir al servidor
-  uploadEvent(callback: any) {
-    debugger
-      callback();
-  }
+  // uploadEvent(callback: any) {
+  //   debugger
+  //     callback();
+  // }
 
   guardar() {
     if (this.form.invalid) {
@@ -240,5 +240,14 @@ export class FormMetaComponent {
       Id: this.config.data?.Id,
       ObjSave: this.config.data?.devolverSoloModificados ? modificados : objSave
     });
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  handleKeyboardEvent(event: KeyboardEvent) {
+    if (event.ctrlKey && event.key.toUpperCase() === 'G') {
+      event.preventDefault(); // evita que el navegador abra la búsqueda
+
+      this.guardar();
+    }
   }
 }

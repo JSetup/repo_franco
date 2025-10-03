@@ -1,11 +1,19 @@
-import { Injectable } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 
 @Injectable({
   providedIn: 'root'
 })
 export class StorageService {
 
-  private isBrowser = typeof window !== 'undefined' && !!window.localStorage;
+  private isBrowser: boolean;
+
+  constructor(@Inject(PLATFORM_ID) private platformId: object) {
+    // Esta línea comprueba si el código se está ejecutando en un navegador.
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
+
+  // private isBrowser = typeof window !== 'undefined' && !!window.localStorage;
 
   get(key: string): string | null {
     return this.isBrowser ? localStorage.getItem(key) : null;
