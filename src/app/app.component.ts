@@ -9,6 +9,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
 import { ThemeService } from './admin/services/theme.service';
 import { StorageService } from './admin/services/storage.service';
+import { Toast } from 'primeng/toast';
+import { ConfirmDialog, ConfirmDialogModule } from 'primeng/confirmdialog';
 
 type Theme = 'light' | 'dark';
 
@@ -21,7 +23,10 @@ type Theme = 'light' | 'dark';
     DatePickerModule,
     SelectModule,
     InputTextModule,
-    TextareaModule
+    TextareaModule,
+    Toast,
+    ConfirmDialog,
+    ConfirmDialogModule
     // CommonModule
   ],
   templateUrl: './app.component.html',

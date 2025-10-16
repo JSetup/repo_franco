@@ -10,7 +10,7 @@
         <div>
           <label for="email" class="block text-sm/6 font-medium">Email</label>
           <div class="mt-2">
-            <input pInputText formControlName="usuario" placeholder="Usuario" class="block w-full" />
+            <input pInputText formControlName="usuario" placeholder="Usuario" class="block w-full" tabindex="1" />
             <!-- <input id="email" type="email" name="email" required autocomplete="email" class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" /> -->
             <!-- Mensaje de error para el campo usuario -->
             <small *ngIf="form.get('usuario')?.invalid && form.get('usuario')?.touched" class="text-red-500 mt-1 block">
@@ -28,7 +28,7 @@
           </div>
           <div class="mt-2">
             <!-- <input pInputText formControlName="password" type="password" placeholder="Contraseña" class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" /> -->
-            <input pInputText formControlName="clave" type="password" placeholder="Contraseña" class="block w-full" />
+            <input pInputText formControlName="clave" type="password" placeholder="Contraseña" class="block w-full" tabindex="2" />
             <!-- <input id="password" type="password" name="password" required autocomplete="current-password" class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" /> -->
             <!-- Mensaje de error para el campo clave -->
             <small *ngIf="form.get('clave')?.invalid && form.get('clave')?.touched" class="text-red-500 mt-1 block">

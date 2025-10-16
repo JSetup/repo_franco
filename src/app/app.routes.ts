@@ -14,7 +14,8 @@ export const routes: Routes = [
     {
         path: 'admin',
         loadChildren: () => import('./admin/admin.routes').then(m => m.ADMIN_ROUTES),
-        // canActivate: [authGuard]
+        canMatch: [authGuard], 
+        canActivate: [authGuard]
         // Aquí aplicaremos un AuthGuard más adelante
     },
     {

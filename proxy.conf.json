@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://serviciosjava02.dirisln.gob.pe:9443",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

@@ -8,6 +8,7 @@ import { BackdropComponent } from '../backdrop/backdrop.component';
 
 @Component({
   selector: 'app-layout',
+  standalone: true,
   imports: [
     CommonModule,
     RouterModule,

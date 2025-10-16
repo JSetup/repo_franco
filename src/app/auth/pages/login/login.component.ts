@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { ThemeToogleButtonComponent } from '../../../admin/shared/components/theme-toogle-button/theme-toogle-button.component';
@@ -31,15 +31,18 @@ export class LoginComponent implements OnInit {
   form: FormGroup;
   isLoading = false;
   errorMessage: string | null = null;
-
+  returnUrl: string | null = null;
+  
   constructor(private fb: FormBuilder, private router: Router,
-        private authService: AuthService // <-- Inyecta el servicio
-
+        private authService: AuthService, // <-- Inyecta el servicio
+        private route: ActivatedRoute
   ) {
     this.form = this.fb.group({
       usuario: ['', [Validators.required]],
       clave: ['', Validators.required]
     });
+
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'];
   }
 
   onSubmit() {
@@ -49,9 +52,10 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.authService.isAuthenticated()) {
-      this.router.navigate(['/admin']);
-    }      
+    console.log("LoginComponent initialized");
+    // if (this.authService.isAuthenticated()) {
+    //   this.router.navigate(['/admin']);
+    // }      
   }
 
   logIn(){
@@ -70,17 +74,27 @@ export class LoginComponent implements OnInit {
       tap(() => {
         // Navega a la página de admin en caso de éxito
         this.router.navigate(['/admin']);
+        debugger
+        if (this.returnUrl) {
+          console.log('Navigating to returnUrl:', this.returnUrl);
+          this.router.navigateByUrl(this.returnUrl);
+        }
       }),
       catchError(error => {
         // --- Manejo de Errores (OWASP: No dar pistas al atacante) ---
         // Muestra un mensaje genérico para evitar enumeración de usuarios.
         this.errorMessage = 'Usuario o contraseña incorrectos.';
         console.log('Error de autenticación:', error); 
+        this.isLoading = false;
+
         return throwError(() => error);
       })
     ).subscribe({
       // El complete se asegura de que el loading se detenga incluso si tap no se ejecuta
-      complete: () => this.isLoading = false
+      complete: () => {
+        
+        this.isLoading = false;
+      }
     });
   }
 }

@@ -1,0 +1,117 @@
+<form [formGroup]="registroForm" class="space-y-6" (ngSubmit)="guardar()">
+
+  <h3 class="font-bold text-xl mb-2">Datos Personales</h3>
+  <div [formGroup]="Servidor" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label class="font-semibold">Tipo de Documento</label>
+      <p-select [options]="tiposDocumento" optionLabel="nombre" optionValue="id" formControlName="tipoDocumento" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Número Documento</label>
+      <input pInputText formControlName="numeroDocumento" maxlength="12" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Apellidos</label>
+      <input pInputText formControlName="apellidos" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Nombres</label>
+      <input pInputText formControlName="nombres" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Correo</label>
+      <input pInputText formControlName="correo" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Teléfono</label>
+      <input pInputText formControlName="telefono" maxlength="9" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Puesto</label>
+      <input pInputText formControlName="puesto" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Condición</label>
+      <p-select [options]="condiciones" optionLabel="nombre" optionValue="id" formControlName="condicion" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Segmento</label>
+      <input pInputText formControlName="segmento" class="w-full" />
+    </div>
+    <div class="md:col-span-2">
+      <label class="font-semibold">Nombre Unidad de Organización</label>
+      <input pInputText formControlName="nombreUnidadOrganizacion" class="w-full" />
+    </div>
+
+    <!-- <p-divider class="md:col-span-2" /> -->
+    <pre>{{ this.registroForm.value | json }}</pre>
+  </div>
+
+  <h3 class="font-bold text-xl mb-2 mt-8">Usuario</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+          <label class="font-semibold">Usuario</label>
+          <input pInputText formControlName="usuario" class="w-full" />
+      </div>
+
+      <div>
+          <label class="font-semibold">Clave</label>
+          <input pInputText type="password" formControlName="clave" autocomplete="off" class="w-full" />
+      </div>
+
+      <div class="flex gap-2 items-end">
+          <div class="flex-1">
+              <label class="font-semibold">Establecimiento ID</label>
+              <input pInputText formControlName="establecimiento" class="w-full" />
+          </div>
+          <p-button label="Buscar" icon="pi pi-search" (click)="buscarEstablecimiento()" />
+      </div>
+
+      <!-- <div>
+          <label class="font-semibold">Establecimiento</label>
+          <input pInputText formControlName="establecimiento" class="w-full" readonly />
+      </div> -->
+
+      <div>
+      <label class="font-semibold">Rol</label>
+          <p-select [options]="roles" formControlName="rol" optionLabel="label" optionValue="value" class="w-full" placeholder="Seleccione" />
+      </div>
+  </div>
+
+
+  <h3 class="font-bold text-xl mb-2 mt-8">Procedencia</h3>
+  <div [formGroup]="Direccion" class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label class="font-semibold">País</label>
+      <p-select [options]="paises" formControlName="pais" optionLabel="nombre" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Departamento</label>
+      <p-select [options]="departamentos" optionLabel="nombre" formControlName="departamento" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Provincia</label>
+      <p-select [options]="provincias" optionLabel="nombre" formControlName="provincia" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Distrito</label>
+      <p-select [options]="distritos" optionLabel="nombre" formControlName="distrito" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Ubigeo</label>
+      <input pInputText formControlName="ubigeo" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Dirección</label>
+      <input pInputText formControlName="direccion" class="w-full" />
+    </div>
+    <div>
+      <label class="font-semibold">Urbanización</label>
+      <input pInputText formControlName="urbanizacion" class="w-full" />
+    </div>
+  </div>
+</form>
+<div class="flex justify-end gap-2 mt-6">
+    <button pButton type="button" label="Cerrar" class="p-button-secondary" [autofocus]="true"></button>
+    <button pButton type="button" label="Guardar" icon="pi pi-save" (click)="guardar()"></button>
+</div>

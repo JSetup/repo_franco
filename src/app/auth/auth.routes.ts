@@ -11,8 +11,8 @@ export const AUTH_ROUTES: Routes = [
         path: 'reset-password',
         component: ResetPasswordComponent
     },
-    {
-        path: 'reset-password/:token', // flujo estándar con token
-        component: ResetPasswordComponent
-    },
+    // {
+    //     path: 'reset-password/:token', // flujo estándar con token
+    //     component: ResetPasswordComponent
+    // },
 ];
